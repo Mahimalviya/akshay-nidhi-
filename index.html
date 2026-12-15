@@ -3,11 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>अक्षय &amp; निधी | शुभविवाह निमंत्रण — 20 जनवरी 2027</title>
+  <title>अक्षय & निधी | शुभविवाह निमंत्रण — 20 जनवरी 2027</title>
   <meta name="description" content="चि. अक्षय व चि. सौ. कां. निधी के शुभविवाह का स्नेहभरा निमंत्रण — 20 जनवरी 2027, द टायगर पॅराडाईस रिसॉर्ट, उमरेड, नागपूर।" />
+  <meta property="og:title" content="अक्षय & निधी | शुभविवाह निमंत्रण — 20 जनवरी 2027" />
+  <meta property="og:description" content="चि. अक्षय व चि. सौ. कां. निधी के शुभविवाह का स्नेहभरा निमंत्रण — 20 जनवरी 2027, द टायगर पॅराडाईस रिसॉर्ट, उमरेड, नागपूर।" />
+  <meta property="og:image" content="1000332392.jpg" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Rozha+One&family=Yatra+One&display=swap" rel="stylesheet" />
+
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -32,6 +37,7 @@
       },
     };
   </script>
+
   <style>
     :root {
       --ivory: #FDF8F0;
@@ -39,7 +45,11 @@
       --gold: #C89B3C;
       --espresso: #3A1F1D;
     }
-    html { scroll-behavior: smooth; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: 'Noto Sans Devanagari', sans-serif;
       color: var(--espresso);
@@ -50,22 +60,26 @@
         repeating-linear-gradient(45deg, rgba(200, 155, 60, 0.04) 0px, rgba(200, 155, 60, 0.04) 1px, transparent 1px, transparent 22px);
       overflow-x: hidden;
     }
+
     .gold-gradient-text {
       background: linear-gradient(135deg, #9F7420 0%, #DFB65A 45%, #B5862B 70%, #F0D284 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
+
+    /* Envelope Overlay & Flap Animation */
     #envelope-overlay {
-      transition: opacity 0.9s ease, visibility 0.9s ease;
+      transition: opacity 0.65s ease, visibility 0.65s ease;
     }
     #envelope-overlay.opened {
+      display: none !important;
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
     }
     .envelope-flap {
       transform-origin: top center;
-      transition: transform 0.85s cubic-bezier(0.4, 0, 0.2, 1);
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
     }
     #envelope-overlay.opening .envelope-flap {
       transform: rotateX(165deg);
@@ -78,8 +92,13 @@
       transition: transform 0.35s ease, opacity 0.45s ease, box-shadow 0.35s ease;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), inset 0 2px 6px rgba(255, 240, 190, 0.65);
     }
-    .wax-seal-btn:hover { transform: scale(1.06); }
-    .wax-seal-btn:active { transform: scale(0.96); }
+    .wax-seal-btn:hover {
+      transform: scale(1.06);
+    }
+    .wax-seal-btn:active {
+      transform: scale(0.96);
+    }
+
     @keyframes sealPulse {
       0% { transform: scale(1); opacity: 0.7; }
       70% { transform: scale(1.22); opacity: 0; }
@@ -93,6 +112,7 @@
       border: 2px solid #DFB65A;
       animation: sealPulse 2.2s infinite;
     }
+    /* Falling Petals */
     #petals-container {
       position: fixed;
       inset: 0;
@@ -108,20 +128,22 @@
       animation: petalFall linear infinite;
     }
     @keyframes petalFall {
-      0% { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 0; }
-      12% { opacity: 0.78; }
-      85% { opacity: 0.65; }
-      100% { transform: translate3d(var(--drift, 40px), 110vh, 0) rotate(var(--spin, 320deg)); opacity: 0; }
+      0% {
+        transform: translate3d(0, -10vh, 0) rotate(0deg);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.78;
+      }
+      85% {
+        opacity: 0.65;
+      }
+      100% {
+        transform: translate3d(var(--drift, 40px), 110vh, 0) rotate(var(--spin, 320deg));
+        opacity: 0;
+      }
     }
-    .reveal {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+
     .royal-card {
       border: 1.5px solid rgba(200, 155, 60, 0.65);
       box-shadow: 0 8px 24px rgba(58, 31, 29, 0.08);
@@ -130,11 +152,13 @@
 </head>
 <body class="min-h-screen flex justify-center antialiased selection:bg-maroon selection:text-ivory">
 
-  <!-- 1. TAP-TO-OPEN ROYAL ENVELOPE INTRO -->
+  <!-- Tap-to-Open Royal Envelope Overlay -->
   <div id="envelope-overlay" class="fixed inset-0 z-50 flex items-center justify-center bg-[#4A0B17] px-4">
     <div class="relative w-full max-w-[420px] rounded-2xl overflow-hidden shadow-2xl border-2 border-gold/70 bg-maroon">
       <div class="pointer-events-none absolute inset-2.5 rounded-xl border border-gold/40 z-20"></div>
-      <div class="envelope-flap relative z-10 w-full">
+
+      <!-- Top Envelope Flap -->
+      <div class="envelope-flap relative z-10 w-full pointer-events-none">
         <svg viewBox="0 0 420 170" class="w-full h-auto block drop-shadow-md" preserveAspectRatio="none">
           <defs>
             <linearGradient id="flapGrad" x1="0" y1="0" x2="0" y2="1">
@@ -146,15 +170,28 @@
           <polygon points="16,8 404,8 210,148" fill="none" stroke="#C89B3C" stroke-opacity="0.45" stroke-width="1" />
         </svg>
       </div>
+
+      <!-- Wax Seal & Invitation Intro -->
       <div class="relative z-20 -mt-14 pb-10 px-6 flex flex-col items-center text-center">
-        <button id="open-invite-btn" type="button" aria-label="निमंत्रण खोलें / Open Wedding Invitation" class="wax-seal-btn seal-pulse relative w-24 h-24 rounded-full bg-gradient-to-br from-[#E7C26B] via-[#C89B3C] to-[#8C6318] border-2 border-[#F8E2A6] flex flex-col items-center justify-center cursor-pointer focus:outline-none focus:ring-4 focus:ring-gold/50">
-          <span class="font-cinzel text-2xl font-bold text-maroon tracking-wider leading-none">A &amp; N</span>
+        <button
+          id="open-invite-btn"
+          type="button"
+          aria-label="निमंत्रण खोलें / Open Wedding Invitation"
+          class="wax-seal-btn seal-pulse relative w-24 h-24 rounded-full bg-gradient-to-br from-[#E7C26B] via-[#C89B3C] to-[#8C6318] border-2 border-[#F8E2A6] flex flex-col items-center justify-center cursor-pointer focus:outline-none focus:ring-4 focus:ring-gold/50"
+        >
+          <span class="font-cinzel text-2xl font-bold text-maroon tracking-wider leading-none">A & N</span>
           <span class="text-[9px] font-cinzel uppercase tracking-widest text-maroon/90 mt-1">20 • 01 • 27</span>
         </button>
+
         <p class="mt-6 text-gold/90 text-xs tracking-widest font-hindi">।। श्री गणेशाय नमः ।।</p>
         <h1 class="mt-2 font-yatra text-3xl text-ivory tracking-wide">अक्षय <span class="text-gold text-2xl">व</span> निधी</h1>
         <p class="mt-1 text-ivory/80 text-sm font-hindi">शुभविवाह का स्नेहभरा निमंत्रण</p>
-        <button id="open-invite-text-btn" type="button" class="mt-6 inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-gold/15 hover:bg-gold/25 border border-gold/70 text-ivory text-sm font-medium transition cursor-pointer">
+
+        <button
+          id="open-invite-text-btn"
+          type="button"
+          class="mt-6 inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-gold/15 hover:bg-gold/25 border border-gold/70 text-ivory text-sm font-medium transition cursor-pointer"
+        >
           <span>निमंत्रण खोलें</span>
           <span class="text-gold">•</span>
           <span class="font-cinzel text-xs tracking-wider uppercase">Tap to Open</span>
@@ -162,17 +199,19 @@
       </div>
     </div>
   </div>
-
-  <!-- 2. FALLING PETALS LAYER -->
+    <!-- Falling Marigold & Rose Petals Layer -->
   <div id="petals-container" aria-hidden="true"></div>
 
-  <!-- BACKGROUND SONG AUDIO -->
-  <audio id="bg-song-audio" loop preload="auto">
-    <source src="song.mp3" type="audio/mpeg" />
-  </audio>
+  <!-- Background Song Audio + Floating Toggle Button -->
+  <audio id="custom-bg-music" src="song.mp3" loop preload="auto"></audio>
 
-  <!-- FLOATING MUSIC TOGGLE BUTTON -->
-  <button id="music-toggle-btn" type="button" aria-label="संगीत चालू या बंद करें" class="hidden fixed bottom-5 right-5 z-40 w-12 h-12 rounded-full bg-maroon text-gold border-2 border-gold shadow-xl flex items-center justify-center hover:scale-105 active:scale-95 transition cursor-pointer" title="संगीत चालू / बंद करें">
+  <button
+    id="music-toggle-btn"
+    type="button"
+    aria-label="संगीत चालू या बंद करें"
+    class="hidden fixed bottom-5 right-5 z-40 w-12 h-12 rounded-full bg-maroon text-gold border-2 border-gold shadow-xl flex items-center justify-center hover:scale-105 active:scale-95 transition cursor-pointer"
+    title="संगीत चालू / बंद करें"
+  >
     <svg id="icon-music-on" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
       <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-2v13M9 19a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0zm12-2a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z" />
     </svg>
@@ -182,8 +221,586 @@
     </svg>
   </button>
 
-  <!-- MAIN MOBILE WEDDING CONTAINER -->
+  <!-- Main Mobile Invitation Container -->
   <main id="invite-main" class="w-full max-w-[480px] min-h-screen bg-[#EADBC8] shadow-2xl relative overflow-hidden border-x border-gold/40">
-    <!-- Background Image (4th Image) -->
-    <img src="data:image/jpeg;base64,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
-      
+
+    <!-- Fixed Royal Pearl Curtain & Palm Background Layer -->
+    <div
+      id="royal-bg-layer"
+      aria-hidden="true"
+      class="fixed inset-y-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] pointer-events-none z-0 bg-[#EADBC8]"
+      style="background-image: url('1000331929.jpg'); background-size: 100% 100%; background-position: center top; background-repeat: no-repeat;"
+    ></div>
+
+    <!-- Top Ornamental Gold & Maroon Strip -->
+    <div class="relative z-10 h-2 w-full bg-gradient-to-r from-maroon via-gold to-maroon"></div>
+
+    <!-- Hero / Auspicious Opening Section -->
+    <section class="relative z-10 px-5 pt-24 pb-10 text-center overflow-hidden">
+      <div class="relative rounded-t-[180px] rounded-b-3xl border-2 border-gold/75 bg-[#FFFDF9]/88 backdrop-blur-[2px] px-5 pt-9 pb-8 shadow-lg">
+        <div class="pointer-events-none absolute inset-2 rounded-t-[172px] rounded-b-2xl border border-maroon/15"></div>
+
+        <!-- Ganesh Emblem SVG -->
+        <div class="flex justify-center mb-3">
+          <svg class="w-12 h-12 text-maroon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="32" cy="32" r="28" stroke="#C89B3C" stroke-width="1.5" stroke-dasharray="3 3" />
+            <path d="M32 13C27 13 24 17 24 21C24 24 26 26 28 27C23 29 20 33 20 38C20 43 24 47 30 47C34 47 37 45 38 42C39 45 42 46 44 44C46 42 45 38 42 37C39 36 36 38 35 40C34 42 32 43 30 43C27 43 25 41 25 38C25 34 28 31 32 31C36 31 39 28 39 24C39 18 36 13 32 13Z" fill="#6B1221" />
+            <circle cx="32" cy="10" r="2.2" fill="#C89B3C" />
+            <path d="M22 51C26 53.5 38 53.5 42 51" stroke="#C89B3C" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <p class="text-xs font-semibold text-maroon tracking-wide">।। श्री गणेशाय नमः ।।</p>
+        <p class="text-xs font-semibold text-maroon/90 mt-1 tracking-wide">।। आदीशक्ती माता प्रसन्न ।।</p>
+
+        <h2 class="mt-4 font-yatra text-3xl text-maroon tracking-wider">॥ शुभविवाह ॥</h2>
+
+        <!-- Couple Monogram Divider -->
+        <div class="my-5 flex items-center justify-center gap-3">
+          <span class="h-[1px] w-12 bg-gradient-to-r from-transparent to-gold"></span>
+          <div class="w-16 h-16 rounded-full border-2 border-gold bg-maroon/5 flex items-center justify-center shadow-inner">
+            <span class="font-cinzel text-xl font-bold text-maroon">A & N</span>
+          </div>
+          <span class="h-[1px] w-12 bg-gradient-to-l from-transparent to-gold"></span>
+        </div>
+
+        <!-- Couple Names -->
+        <div class="space-y-1">
+          <p class="font-rozha text-4xl text-maroon leading-tight">चि. अक्षय</p>
+          <p class="font-yatra text-xl gold-gradient-text">व</p>
+          <p class="font-rozha text-4xl text-maroon leading-tight">चि. सौ. कां. निधी</p>
+        </div>
+
+        <!-- Wedding Date Badge -->
+        <div class="mt-6 inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-maroon text-ivory border border-gold shadow-md">
+          <span class="text-gold text-xs">✦</span>
+          <span class="font-hindi font-semibold text-sm tracking-wide">20 जनवरी 2027</span>
+          <span class="text-gold text-xs">✦</span>
+        </div>
+
+        <!-- Hindi Poetic Couplet -->
+        <div class="mt-6 pt-5 border-t border-gold/35">
+          <p class="text-sm font-medium text-espresso/90 leading-relaxed">
+            सात फेरो का पवित्र बंधन, दो परिवारा का प्यारा संगम<br />
+            हँसी खुशी से सजे हर पल, मुबारक हो शादी का ये मंगल पल
+          </p>
+        </div>
+      </div>
+    </section>
+<!-- Live Countdown Timer -->
+    <section class="relative z-10 px-5 pb-10">
+      <div class="rounded-2xl bg-maroon/95 text-ivory p-5 border-2 border-gold/70 shadow-lg text-center">
+        <p class="font-yatra text-lg text-gold tracking-wide">शुभ घड़ी की प्रतीक्षा</p>
+        <p class="text-[11px] text-ivory/75 mt-0.5 font-cinzel tracking-widest uppercase">20 January 2027 • 8:00 PM IST</p>
+
+        <div id="countdown-grid" class="mt-4 grid grid-cols-4 gap-2.5">
+          <div class="rounded-xl bg-black/25 border border-gold/40 py-3 px-1">
+            <div id="cd-days" class="font-cinzel text-2xl font-bold text-gold leading-none">00</div>
+            <div class="text-[11px] text-ivory/90 mt-1.5">दिन</div>
+          </div>
+          <div class="rounded-xl bg-black/25 border border-gold/40 py-3 px-1">
+            <div id="cd-hours" class="font-cinzel text-2xl font-bold text-gold leading-none">00</div>
+            <div class="text-[11px] text-ivory/90 mt-1.5">घंटे</div>
+          </div>
+          <div class="rounded-xl bg-black/25 border border-gold/40 py-3 px-1">
+            <div id="cd-minutes" class="font-cinzel text-2xl font-bold text-gold leading-none">00</div>
+            <div class="text-[11px] text-ivory/90 mt-1.5">मिनट</div>
+          </div>
+          <div class="rounded-xl bg-black/25 border border-gold/40 py-3 px-1">
+            <div id="cd-seconds" class="font-cinzel text-2xl font-bold text-gold leading-none">00</div>
+            <div class="text-[11px] text-ivory/90 mt-1.5">सेकंड</div>
+          </div>
+        </div>
+        <p id="countdown-done" class="hidden mt-3 text-gold font-yatra text-xl">शुभविवाह का पावन दिन आ गया है!</p>
+      </div>
+    </section>
+
+    <!-- Invocation Shloka & Groom/Bride Family Cards -->
+    <section class="relative z-10 px-5 pb-10">
+      <div class="text-center mb-6 rounded-2xl bg-[#FFFDF9]/85 backdrop-blur-[2px] border border-gold/55 p-4 shadow-sm">
+        <p class="text-sm font-semibold text-maroon leading-relaxed">
+          विघ्न हरण मंगल करण । गणनायक गणराज ।<br />
+          प्रथम निमंत्रण आपको, पुरण किजे काज ।।
+        </p>
+        <div class="my-3 flex items-center justify-center gap-2">
+          <span class="h-[1px] w-14 bg-gold/60"></span>
+          <span class="text-gold text-sm">❖</span>
+          <span class="h-[1px] w-14 bg-gold/60"></span>
+        </div>
+        <p class="text-sm text-espresso/90 font-medium">
+          स्नेही स्वजन, कुल देवी, देवताओं की असीम अनुकृपा से
+        </p>
+      </div>
+
+      <!-- वर पक्ष -->
+      <div class="royal-card rounded-2xl bg-white/88 backdrop-blur-[2px] p-5 text-center relative overflow-hidden">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-maroon/10 text-maroon text-xs font-semibold border border-maroon/20 mb-2">वर पक्ष</span>
+        <h3 class="font-rozha text-3xl text-maroon">चि. अक्षय</h3>
+        <div class="mt-3 space-y-1.5 text-sm text-espresso leading-relaxed">
+          <p><span class="font-semibold text-maroon">सुपौत्र :</span> स्व. श्री मुन्नालालजी प्रेमलालजी जैस्वाल</p>
+          <p><span class="font-semibold text-maroon">सुपुत्र :</span> स्व. श्री दिपकलालजी मुन्नालालजी जैस्वाल</p>
+          <p class="text-xs text-espresso/80 pt-1">मु.पो. बेला, ता. उमरेड, जि. नागपूर</p>
+        </div>
+      </div>
+
+      <!-- Sacred Swastik Divider -->
+      <div class="my-4 flex items-center justify-center gap-3">
+        <span class="h-[1px] w-16 bg-gradient-to-r from-transparent to-gold"></span>
+        <div class="w-10 h-10 rounded-full bg-[#FFFDF9]/90 border border-gold/70 flex items-center justify-center text-maroon shadow-xs">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 4v16M4 12h16M12 4h6M12 20H6M4 12V6M20 12v6" />
+          </svg>
+        </div>
+        <span class="h-[1px] w-16 bg-gradient-to-l from-transparent to-gold"></span>
+      </div>
+
+      <!-- वधू पक्ष -->
+      <div class="royal-card rounded-2xl bg-white/88 backdrop-blur-[2px] p-5 text-center relative overflow-hidden">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-maroon/10 text-maroon text-xs font-semibold border border-maroon/20 mb-2">वधू पक्ष</span>
+        <h3 class="font-rozha text-3xl text-maroon">चि. सौ. कां. निधी</h3>
+        <div class="mt-3 space-y-1.5 text-sm text-espresso leading-relaxed">
+          <p><span class="font-semibold text-maroon">सुपौत्री :</span> श्री शिवलालजी परमेश्वरलालजी जैस्वाल</p>
+          <p><span class="font-semibold text-maroon">सुपुत्री :</span> श्री रमेशलालजी शिवलालजी जैस्वाल</p>
+          <p class="text-xs text-espresso/80 pt-1">मु. पवनगाव, पो. वाशी, त. समुद्रपूर, जि. वर्धा.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Couple Photo Gallery (मधुर स्मृतियाँ) -->
+    <section class="relative z-10 px-5 pb-10">
+      <div class="text-center mb-5 rounded-2xl bg-[#FFFDF9]/85 backdrop-blur-[2px] border border-gold/55 py-3 px-4 shadow-sm">
+        <p class="text-xs uppercase font-cinzel tracking-widest text-gold font-semibold">Cherished Moments</p>
+        <h2 class="font-yatra text-3xl text-maroon mt-1">मधुर स्मृतियाँ</h2>
+        <div class="mt-2 mx-auto h-0.5 w-24 bg-gradient-to-r from-transparent via-gold to-transparent"></div>
+      </div>
+
+      <div class="space-y-3">
+        <div class="grid grid-cols-2 gap-3">
+          <button
+            type="button"
+            onclick="openPhotoLightbox(this.querySelector('img').src)"
+            aria-label="फोटो बड़ा करके देखें"
+            class="group relative aspect-[3/4] rounded-2xl overflow-hidden border-2 border-gold shadow-md bg-[#EADBC8] cursor-pointer focus:outline-none focus:ring-2 focus:ring-maroon"
+          >
+            <img
+              src="1000332392.jpg"
+              alt="चि. अक्षय व चि. सौ. कां. निधी"
+              onerror="this.src='https://placehold.co/600x800/6B1221/FDF8F0?text=%E0%A4%85%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%AF+%26+%E0%A4%A8%E0%A4%BF%E0%A4%A7%E0%A5%80'"
+              class="w-full h-full object-cover object-top transition duration-500 group-hover:scale-105"
+            />
+            <div class="pointer-events-none absolute inset-1.5 rounded-xl border border-white/45"></div>
+          </button>
+
+          <button
+            type="button"
+            onclick="openPhotoLightbox(this.querySelector('img').src)"
+            aria-label="फोटो बड़ा करके देखें"
+            class="group relative aspect-[3/4] rounded-2xl overflow-hidden border-2 border-gold shadow-md bg-[#EADBC8] cursor-pointer focus:outline-none focus:ring-2 focus:ring-maroon"
+          >
+            <img
+              src="1000332386.jpg"
+              alt="चि. अक्षय व चि. सौ. कां. निधी"
+              onerror="this.src='https://placehold.co/600x800/6B1221/FDF8F0?text=%E0%A4%85%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%AF+%26+%E0%A4%A8%E0%A4%BF%E0%A4%A7%E0%A5%80'"
+              class="w-full h-full object-cover object-top transition duration-500 group-hover:scale-105"
+            />
+            <div class="pointer-events-none absolute inset-1.5 rounded-xl border border-white/45"></div>
+          </button>
+        </div>
+
+        <button
+          type="button"
+          onclick="openPhotoLightbox(this.querySelector('img').src)"
+          aria-label="फोटो बड़ा करके देखें"
+          class="group relative block w-full aspect-[3/2] rounded-2xl overflow-hidden border-2 border-gold shadow-md bg-[#EADBC8] cursor-pointer focus:outline-none focus:ring-2 focus:ring-maroon"
+        >
+          <img
+            src="1000332394.jpg"
+            alt="चि. अक्षय व चि. सौ. कां. निधी"
+            onerror="this.src='https://placehold.co/900x600/6B1221/FDF8F0?text=%E0%A4%AE%E0%A4%A7%E0%A5%81%E0%A4%B0+%E0%A4%B8%E0%A5%8D%E0%A4%AE%E0%A5%83%E0%A4%A4%E0%A4%BF%E0%A4%AF%E0%A4%BE%E0%A4%81'"
+            class="w-full h-full object-cover object-center transition duration-500 group-hover:scale-105"
+          />
+          <div class="pointer-events-none absolute inset-1.5 rounded-xl border border-white/45"></div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Wedding Itinerary (मांगलिक पलों का सफर) -->
+    <section class="relative z-10 px-5 pb-10">
+      <div class="text-center mb-6 rounded-2xl bg-[#FFFDF9]/85 backdrop-blur-[2px] border border-gold/55 py-3 px-4 shadow-sm">
+        <p class="text-xs uppercase font-cinzel tracking-widest text-gold font-semibold">Wedding Itinerary</p>
+        <h2 class="font-yatra text-3xl text-maroon mt-1">मांगलिक पलों का सफर</h2>
+        <div class="mt-2 mx-auto h-0.5 w-24 bg-gradient-to-r from-transparent via-gold to-transparent"></div>
+      </div>
+
+      <div class="space-y-4">
+        <!-- Event 1 -->
+        <article class="rounded-2xl bg-white/90 backdrop-blur-[2px] border-l-4 border-maroon border-y border-r border-gold/40 p-4 shadow-sm">
+          <div class="flex items-start justify-between gap-2">
+            <h3 class="font-yatra text-xl text-maroon">गणेशपूजन, मागरमाटी</h3>
+            <span class="text-lg" aria-hidden="true">🪔</span>
+          </div>
+          <p class="mt-1.5 text-sm font-semibold text-espresso">रविवार दि. 17 जनवरी 2027</p>
+          <p class="text-sm text-espresso/85">सुबह 11.00 बजे</p>
+          <p class="mt-1 text-xs text-maroon/80 font-medium">(हमारे निवास स्थान बेला से)</p>
+        </article>
+
+        <!-- Event 2 -->
+        <article class="rounded-2xl bg-[#FFF9E8]/92 backdrop-blur-[2px] border-l-4 border-marigold border-y border-r border-marigold/50 p-4 shadow-sm">
+          <div class="flex items-start justify-between gap-2">
+            <h3 class="font-yatra text-xl text-[#9A6500]">मातृका पूजन (मायन) हल्दी</h3>
+            <span class="text-lg" aria-hidden="true">🌼</span>
+          </div>
+          <p class="mt-1.5 text-sm font-semibold text-espresso">सोमवार दि. 18 जनवरी 2027</p>
+          <p class="text-sm text-espresso/85">सुबह 10.00 बजे</p>
+          <p class="mt-1 text-xs text-[#9A6500] font-medium">(हमारे निवासस्थान बेला से)</p>
+        </article>
+
+        <!-- Event 3 -->
+        <article class="rounded-2xl bg-plum/95 text-ivory border border-gold/60 p-4 shadow-md">
+          <div class="flex items-start justify-between gap-2">
+            <h3 class="font-yatra text-xl text-gold">संगीत संध्या</h3>
+            <span class="text-lg" aria-hidden="true">🎶</span>
+          </div>
+          <p class="mt-1.5 text-sm font-semibold text-ivory">मंगलवार दि. 19 जनवरी 2027</p>
+          <p class="text-sm text-ivory/85">शाम 6.00 बजे</p>
+        </article>
+
+        <!-- Event 4 -->
+        <article class="rounded-2xl bg-[#FFF9E8]/92 backdrop-blur-[2px] border-l-4 border-marigold border-y border-r border-marigold/50 p-4 shadow-sm">
+          <div class="flex items-start justify-between gap-2">
+            <h3 class="font-yatra text-xl text-[#9A6500]">फुलोवाली हल्दी</h3>
+            <span class="text-lg" aria-hidden="true">🌻</span>
+          </div>
+          <p class="mt-1.5 text-sm font-semibold text-espresso">बुधवार दि. 20 जनवरी 2027</p>
+          <p class="text-sm text-espresso/85">सुबह 10.00 बजे</p>
+        </article>
+
+        <!-- Event 5 -->
+        <article class="rounded-2xl bg-gradient-to-br from-[#6B1221]/95 to-[#4E0B17]/95 text-ivory border-2 border-gold/70 p-4 shadow-md">
+          <div class="flex items-start justify-between gap-2">
+            <h3 class="font-yatra text-xl text-gold">द्वारचार व पाणीग्रहण</h3>
+            <span class="text-lg" aria-hidden="true">🔥</span>
+          </div>
+          <p class="mt-1.5 text-sm font-semibold text-ivory">बुधवार दि. 20 जनवरी 2027</p>
+          <p class="text-sm text-ivory/90">शाम की शुभ बेला पर</p>
+          <p class="mt-2 pt-2 border-t border-gold/30 text-xs text-gold/95 leading-relaxed">
+            बंधन मे बंधेगे मेहंदीवाले हाथ, पंडितजी लगवायेंगे फेरे सात
+          </p>
+        </article>
+
+        <!-- Event 6 -->
+        <article class="rounded-2xl bg-gradient-to-br from-[#6B1221]/95 to-[#4E0B17]/95 text-ivory border-2 border-gold/70 p-4 shadow-md">
+          <div class="flex items-start justify-between gap-2">
+            <h3 class="font-yatra text-xl text-gold">आशिर्वाद समारोह एवं स्वरुचि भोज</h3>
+            <span class="text-lg" aria-hidden="true">🍽️</span>
+          </div>
+          <p class="mt-1.5 text-sm font-semibold text-ivory">बुधवार दि. 20 जनवरी 2027</p>
+          <p class="text-sm text-ivory/90">शाम 8.00 बजे से आपके आगमन तक</p>
+        </article>
+      </div>
+
+      <!-- Departure Tip Banner -->
+      <div class="mt-5 rounded-2xl bg-[#FFFDF9]/90 backdrop-blur-[2px] border border-gold p-4 text-center shadow-sm">
+        <p class="text-xs sm:text-sm font-semibold text-maroon leading-relaxed">
+          <span class="inline-block px-2 py-0.5 rounded bg-maroon text-ivory text-xs mr-1">टिप</span>
+          मंगलवार दि. 19 जनवरी 2027 को सुबह 11.00 बजे हमारे निवास स्थान बेला से उमरेड (रिसॉर्ट) के लिए प्रस्थान करेंगे
+        </p>
+      </div>
+    </section>
+        <!-- Venue Card -->
+    <section class="relative z-10 px-5 pb-10">
+      <div class="rounded-3xl bg-emeraldRoyal/95 text-ivory p-6 border-2 border-gold/75 shadow-xl text-center relative overflow-hidden">
+        <div class="w-12 h-12 mx-auto rounded-full bg-gold/15 border border-gold/60 flex items-center justify-center text-gold mb-3">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </div>
+
+        <p class="text-xs font-semibold uppercase tracking-widest text-gold">विवाह स्थल</p>
+        <h2 class="mt-2 font-yatra text-2xl text-ivory leading-snug">द टायगर पॅराडाईस रिसॉर्ट</h2>
+        <p class="mt-1.5 text-sm text-ivory/85">तिरखुरा, कऱ्हांडला गेट, उमरेड, नागपूर</p>
+
+        <a
+          href="https://www.google.com/maps/search/?api=1&query=The+Tiger+Paradise+Resort+Tirkhura+Karhandla+Gate+Umred+Nagpur"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-5 inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3 rounded-full bg-gold text-espresso font-semibold text-sm shadow-lg hover:bg-[#DFB65A] active:scale-95 transition"
+        >
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" />
+          </svg>
+          <span>Google Maps पर लोकेशन देखें</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Family & Hosts Section -->
+    <section class="relative z-10 px-5 pb-20 text-center">
+      <div class="text-center mb-4 rounded-2xl bg-[#FFFDF9]/85 backdrop-blur-[2px] border border-gold/55 py-3 px-4 shadow-sm">
+        <h2 class="font-yatra text-2xl text-maroon">परिवार एवं स्नेहीजन</h2>
+      </div>
+
+      <div class="royal-card rounded-2xl bg-white/90 backdrop-blur-[2px] p-5 text-center space-y-4">
+        <div>
+          <h3 class="font-yatra text-xl text-maroon mb-2.5">।। विनित ।।</h3>
+          <ul class="space-y-1.5 text-sm text-espresso">
+            <li>श्रीमती उमा दिपकलालजी जैस्वाल</li>
+            <li>श्री शंकरलालजी मुन्नालालजी जैस्वाल</li>
+            <li>सौ. रेखा शंकरलालजी जैस्वाल</li>
+            <li>कु. आकाश दिपकलालजी जैस्वाल</li>
+            <li>कु. अंकित शंकरलालजी जैस्वाल</li>
+          </ul>
+        </div>
+      </div>
+
+      <footer class="mt-8 rounded-2xl bg-[#FFFDF9]/85 backdrop-blur-[2px] border border-gold/50 py-3 px-4 text-center text-xs text-espresso/80 shadow-xs">
+        <p class="font-yatra text-base text-maroon">अक्षय & निधी</p>
+        <p class="mt-1">20 जनवरी 2027 • आपके स्नेह एवं आशीर्वाद की अभिलाषी</p>
+      </footer>
+    </section>
+
+    <!-- Bottom Ornamental Gold & Maroon Strip -->
+    <div class="relative z-10 h-2 w-full bg-gradient-to-r from-maroon via-gold to-maroon"></div>
+  </main>
+
+  <!-- Photo Lightbox Modal -->
+  <div id="photo-lightbox" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-xs p-4">
+    <button
+      id="close-lightbox-btn"
+      type="button"
+      aria-label="फोटो बंद करें"
+      class="absolute top-5 right-5 w-10 h-10 rounded-full bg-maroon text-gold border border-gold flex items-center justify-center text-lg shadow-lg cursor-pointer"
+    >
+      ✕
+    </button>
+    <img
+      id="lightbox-img"
+      src=""
+      alt="चि. अक्षय व चि. सौ. कां. निधी"
+      class="max-w-full max-h-[85vh] rounded-2xl border-2 border-gold shadow-2xl object-contain"
+    />
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Audio state with custom song fallback to WebAudio chimes
+      let audioCtx = null;
+      let chimeInterval = null;
+      let isMusicPlaying = false;
+      let useCustomAudio = true;
+
+      const customAudioEl = document.getElementById('custom-bg-music');
+      const musicToggleBtn = document.getElementById('music-toggle-btn');
+      const iconMusicOn = document.getElementById('icon-music-on');
+      const iconMusicOff = document.getElementById('icon-music-off');
+
+      if (customAudioEl) {
+        customAudioEl.addEventListener('error', function () {
+          useCustomAudio = false;
+        });
+      }
+
+      const ragaNotes = [261.63, 293.66, 329.63, 392.0, 440.0, 523.25, 587.33];
+
+      function playChimeNote(freq) {
+        try {
+          if (!audioCtx || audioCtx.state !== 'running') return;
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(0.045, now + 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.4);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 2.5);
+        } catch (err) {}
+      }
+
+      function startFallbackChimes() {
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          if (!audioCtx) {
+            audioCtx = new AudioContextClass();
+          }
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+          if (chimeInterval) clearInterval(chimeInterval);
+          let step = 0;
+          const melody = [0, 2, 3, 4, 5, 4, 3, 2];
+          playChimeNote(ragaNotes[melody[0]]);
+          chimeInterval = setInterval(function () {
+            step = (step + 1) % melody.length;
+            playChimeNote(ragaNotes[melody[step]]);
+          }, 1300);
+        } catch (err) {}
+      }
+
+      function setMusicUI(playing) {
+        isMusicPlaying = playing;
+        if (playing) {
+          iconMusicOn.classList.remove('hidden');
+          iconMusicOff.classList.add('hidden');
+        } else {
+          iconMusicOn.classList.add('hidden');
+          iconMusicOff.classList.remove('hidden');
+        }
+      }
+
+      function startMusic() {
+        if (customAudioEl && useCustomAudio) {
+          const playPromise = customAudioEl.play();
+          if (playPromise !== undefined) {
+            playPromise.then(function () {
+              setMusicUI(true);
+            }).catch(function () {
+              useCustomAudio = false;
+              startFallbackChimes();
+              setMusicUI(true);
+            });
+            return;
+          }
+        }
+        startFallbackChimes();
+        setMusicUI(true);
+      }
+
+      function stopMusic() {
+        try {
+          if (customAudioEl) {
+            customAudioEl.pause();
+          }
+          if (chimeInterval) {
+            clearInterval(chimeInterval);
+            chimeInterval = null;
+          }
+          setMusicUI(false);
+        } catch (err) {}
+      }
+
+      musicToggleBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        if (isMusicPlaying) {
+          stopMusic();
+        } else {
+          startMusic();
+        }
+      });
+      // Envelope open handler
+      const envelopeOverlay = document.getElementById('envelope-overlay');
+      const openBtn = document.getElementById('open-invite-btn');
+      const openTextBtn = document.getElementById('open-invite-text-btn');
+
+      function openEnvelope() {
+        if (!envelopeOverlay) return;
+        envelopeOverlay.classList.add('opening');
+        startMusic();
+        musicToggleBtn.classList.remove('hidden');
+
+        setTimeout(function () {
+          envelopeOverlay.classList.add('opened');
+          envelopeOverlay.style.display = 'none';
+        }, 450);
+      }
+
+      if (openBtn) openBtn.addEventListener('click', openEnvelope);
+      if (openTextBtn) openTextBtn.addEventListener('click', openEnvelope);
+
+      // Generate falling marigold & rose petals
+      const petalsContainer = document.getElementById('petals-container');
+      const petalColors = ['#F4B942', '#E59524', '#C93B52', '#E87A90', '#DFB65A'];
+      const petalCount = 16;
+
+      for (let i = 0; i < petalCount; i++) {
+        const petal = document.createElement('div');
+        petal.className = 'petal';
+        const size = 10 + Math.random() * 9;
+        const left = Math.random() * 100;
+        const duration = 9 + Math.random() * 8;
+        const delay = Math.random() * 10;
+        const drift = (Math.random() - 0.5) * 90 + 'px';
+        const spin = (Math.random() > 0.5 ? 1 : -1) * (220 + Math.random() * 240) + 'deg';
+        const color = petalColors[i % petalColors.length];
+
+        petal.style.left = left + '%';
+        petal.style.width = size + 'px';
+        petal.style.height = size * 1.3 + 'px';
+        petal.style.backgroundColor = color;
+        petal.style.borderRadius = '65% 35% 70% 30% / 60% 40% 60% 40%';
+        petal.style.animationDuration = duration + 's';
+        petal.style.animationDelay = delay + 's';
+        petal.style.setProperty('--drift', drift);
+        petal.style.setProperty('--spin', spin);
+
+        petalsContainer.appendChild(petal);
+      }
+
+      // Live countdown to 20 Jan 2027 8:00 PM IST
+      const weddingTime = new Date('2027-01-20T20:00:00+05:30').getTime();
+      const cdDays = document.getElementById('cd-days');
+      const cdHours = document.getElementById('cd-hours');
+      const cdMinutes = document.getElementById('cd-minutes');
+      const cdSeconds = document.getElementById('cd-seconds');
+      const cdGrid = document.getElementById('countdown-grid');
+      const cdDone = document.getElementById('countdown-done');
+
+      function updateCountdown() {
+        const now = Date.now();
+        const diff = weddingTime - now;
+
+        if (diff <= 0) {
+          cdGrid.classList.add('hidden');
+          cdDone.classList.remove('hidden');
+          return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        cdDays.textContent = String(days).padStart(2, '0');
+        cdHours.textContent = String(hours).padStart(2, '0');
+        cdMinutes.textContent = String(minutes).padStart(2, '0');
+        cdSeconds.textContent = String(seconds).padStart(2, '0');
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // Photo lightbox modal controls
+      const photoLightbox = document.getElementById('photo-lightbox');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const closeLightboxBtn = document.getElementById('close-lightbox-btn');
+
+      window.openPhotoLightbox = function (src) {
+        lightboxImg.src = src;
+        photoLightbox.classList.remove('hidden');
+      };
+
+      closeLightboxBtn.addEventListener('click', function () {
+        photoLightbox.classList.add('hidden');
+        lightboxImg.src = '';
+      });
+
+      photoLightbox.addEventListener('click', function (e) {
+        if (e.target === photoLightbox) {
+          photoLightbox.classList.add('hidden');
+          lightboxImg.src = '';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
